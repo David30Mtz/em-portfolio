@@ -1,26 +1,158 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+/* =========================================
+   ACID SYSTEM — DESIGN TOKENS
+   Version 1.0
+   ========================================= */
+
+@theme {
+  --color-carbon: #101010;
+  --color-ivory: #f1efe7;
+  --color-acid: #d4ff3f;
+  --color-neutral: #858585;
+  --color-surface: #1a1a1a;
+  --color-grid: #303030;
+
+  --radius-acid: 2px;
+
+  --ease-cinematic: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --font-display: var(--font-space-grotesk);
+  --font-sans: var(--font-manrope);
+  --font-mono: var(--font-ibm-plex-mono);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+:root {
+  color-scheme: dark;
+
+  --page-gutter: clamp(1.25rem, 5vw, 5rem);
+  --container-max: 1600px;
+
+  --type-hero: clamp(3rem, 10vw, 11.25rem);
+  --type-section: clamp(2.25rem, 6vw, 6rem);
+  --type-project: clamp(1.75rem, 4vw, 3.5rem);
+
+  --section-spacing: clamp(5rem, 10vw, 10rem);
+
+  --duration-fast: 180ms;
+  --duration-normal: 350ms;
+  --duration-reveal: 800ms;
+  --duration-page: 750ms;
+}
+
+/* =========================================
+   BASE
+   ========================================= */
+
+html {
+  min-width: 320px;
+  background: var(--color-carbon);
+  scroll-behavior: smooth;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  min-height: 100dvh;
+  margin: 0;
+  background: var(--color-carbon);
+  color: var(--color-ivory);
+  font-family: var(--font-manrope), sans-serif;
+  font-size: 16px;
+  line-height: 1.6;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  font-family: var(--font-space-grotesk), sans-serif;
+}
+
+button,
+a {
+  -webkit-tap-highlight-color: transparent;
+}
+
+button:not(:disabled) {
+  cursor: pointer;
+}
+
+::selection {
+  background: var(--color-acid);
+  color: var(--color-carbon);
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-acid);
+  outline-offset: 5px;
+}
+
+/* =========================================
+   LAYOUT UTILITIES
+   ========================================= */
+
+@utility acid-container {
+  width: 100%;
+  max-width: var(--container-max);
+  margin-inline: auto;
+  padding-inline: var(--page-gutter);
+}
+
+@utility acid-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1rem;
+
+  @media (min-width: 768px) {
+    grid-template-columns: repeat(8, minmax(0, 1fr));
+  }
+
+  @media (min-width: 1024px) {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    gap: 1.5rem;
+  }
+}
+
+@utility type-hero {
+  font-family: var(--font-space-grotesk), sans-serif;
+  font-size: var(--type-hero);
+  font-weight: 700;
+  line-height: 0.85;
+  letter-spacing: -0.075em;
+}
+
+@utility type-section {
+  font-family: var(--font-space-grotesk), sans-serif;
+  font-size: var(--type-section);
+  font-weight: 600;
+  line-height: 0.95;
+  letter-spacing: -0.055em;
+}
+
+@utility type-meta {
+  font-family: var(--font-ibm-plex-mono), monospace;
+  font-size: 0.6875rem;
+  font-weight: 500;
+  line-height: 1.5;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+/* =========================================
+   ACCESSIBILITY
+   ========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }

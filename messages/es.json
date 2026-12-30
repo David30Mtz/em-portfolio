@@ -1,0 +1,21 @@
+{
+  "Metadata": {
+    "title": "Edgar Martínez — Full-Stack Developer & Creative Technologist",
+    "description": "Desarrollo productos digitales en la intersección de la ingeniería, el diseño y los negocios."
+  },
+  "Navigation": {
+    "work": "Proyectos",
+    "about": "Sobre mí",
+    "lab": "Laboratorio",
+    "contact": "Contacto"
+  },
+  "Home": {
+    "eyebrow": "Desarrollo digital independiente",
+    "headlineFirst": "ENGINEERED",
+    "headlineSecond": "TO CREATE.",
+    "description": "Ingeniería, creatividad y tecnología para construir experiencias digitales con propósito.",
+    "cta": "Explorar proyectos",
+    "location": "León, México",
+    "status": "Construyendo la próxima experiencia"
+  }
+}

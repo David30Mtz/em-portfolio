@@ -1,0 +1,21 @@
+{
+  "Metadata": {
+    "title": "Edgar Martínez — Full-Stack Developer & Creative Technologist",
+    "description": "Building digital products at the intersection of engineering, design and business."
+  },
+  "Navigation": {
+    "work": "Work",
+    "about": "About",
+    "lab": "Lab",
+    "contact": "Contact"
+  },
+  "Home": {
+    "eyebrow": "Independent digital development",
+    "headlineFirst": "ENGINEERED",
+    "headlineSecond": "TO CREATE.",
+    "description": "Engineering, creativity and technology to build purposeful digital experiences.",
+    "cta": "Explore work",
+    "location": "León, Mexico",
+    "status": "Building the next experience"
+  }
+}
