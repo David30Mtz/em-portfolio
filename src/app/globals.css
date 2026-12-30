@@ -6,12 +6,12 @@
    ========================================= */
 
 @theme {
-  --color-carbon: #101010;
-  --color-ivory: #f1efe7;
-  --color-acid: #d4ff3f;
-  --color-neutral: #858585;
-  --color-surface: #1a1a1a;
-  --color-grid: #303030;
+  --color-carbon: #111316;
+  --color-ivory: #e9edf0;
+  --color-acid: #a6c4d5;
+  --color-neutral: #8c949d;
+  --color-surface: #222830;
+  --color-grid: #303740;
 
   --radius-acid: 2px;
 
