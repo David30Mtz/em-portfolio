@@ -11,10 +11,10 @@ import { LanguageSwitcher } from "./LanguageSwitcher";
 import { cn } from "@/lib/cn";
 
 const navigation = [
-  { key: "work", href: "/work" },
-  { key: "about", href: "/about" },
-  { key: "lab", href: "/lab" },
-  { key: "contact", href: "/contact" },
+  { key: "work", href: "/#selected-work" },
+  { key: "about", href: "/#about" },
+  { key: "lab", href: "/#creative-lab" },
+  { key: "contact", href: "/#contact" },
 ] as const;
 
 export function Header() {

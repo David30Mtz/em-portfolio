@@ -5,14 +5,14 @@ export const siteConfig = {
   location: "León, Guanajuato, México",
 
   contact: {
-    email: "",
-    whatsapp: "",
+    email: "edgarmtzdev@gmail.com",
+    whatsapp: "4776296601",
   },
 
   social: {
-    github: "",
-    linkedin: "",
-    instagram: "",
+    github: "https://github.com/David30Mtz/em-portfolio",
+    linkedin: "https://www.linkedin.com/in/edgar-david-mart%C3%ADnez-gonzalez-025a65248/",
+    instagram: "https://www.instagram.com/e_davizg?avpt=MWNqcXFxNmpuY3NlbQ%3D%3D\u0026utm_source=qr",
   },
 
   documents: {
