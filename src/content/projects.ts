@@ -22,12 +22,12 @@ export const projects = [
     index: "01",
     title: "Vinyl Art León",
     category: {
-      es: "Ingeniería full-stack",
-      en: "Full-stack engineering",
+      es: "Ingeniería full-stack · En desarrollo",
+      en: "Full-stack engineering · In development",
     },
     description: {
-      es: "Ecosistema digital para una empresa de personalización automotriz. Plataforma pública, gestión comercial y seguimiento operativo en un mismo sistema.",
-      en: "A digital ecosystem for an automotive customization business. Public website, commercial management and operational tracking in one system.",
+      es: "Proyecto actualmente en desarrollo, orientado a integrar la presencia digital, la gestión comercial y la operación de una empresa de personalización automotriz. Caso de estudio completo próximamente.",
+      en: "An ongoing project integrating the digital presence, commercial management and operations of an automotive customization business. Full case study coming soon.",
     },
     cover: "/images/projects/vinyl-art.webp",
     coverAlt: {
@@ -42,7 +42,7 @@ export const projects = [
     ],
     year: "2026",
     featured: true,
-    href: "https://vinylartlkwrap.vercel.app/",
+    href: undefined,
   },
   {
     slug: "digital-experiences",

@@ -9,32 +9,25 @@ import {
 } from "@/content/projects";
 
 import { Container } from "@/components/ui/Container";
-import { SectionLabel } from "@/components/ui/SectionLabel";
-import { cn } from "@/lib/cn";
 
 const copy = {
   es: {
-    label: "Proyectos seleccionados",
     introduction:
-      "Una selección de proyectos donde la ingeniería, el diseño y la creatividad se convierten en soluciones reales.",
+      "Ingeniería, diseño y creatividad aplicados a proyectos reales.",
     visit: "Visitar sitio",
-    selection: "Selección / 2026",
-    closing: "Proyectos reales. Ejecución real.",
+    lab: "Explorar laboratorio",
+    experiences: "Experiencias digitales",
+    motion: "Animación mediante código",
   },
   en: {
-    label: "Selected work",
     introduction:
-      "A selection of projects where engineering, design and creativity become real solutions.",
+      "Engineering, design and creativity applied to real projects.",
     visit: "Visit website",
-    selection: "Selection / 2026",
-    closing: "Real projects. Real execution.",
+    lab: "Explore creative lab",
+    experiences: "Digital experiences",
+    motion: "Motion through code",
   },
 } as const;
-
-const spanishTitles: Record<string, string> = {
-  "digital-experiences": "Experiencias digitales",
-  "motion-engineered": "Animación mediante código",
-};
 
 type ProjectCardProps = {
   project: Project;
@@ -45,168 +38,145 @@ function ProjectCard({
   project,
   locale,
 }: ProjectCardProps) {
-  const featured = project.featured;
-  const isMotion = project.slug === "motion-engineered";
+  const t = copy[locale];
+
+  const isMotion =
+    project.slug === "motion-engineered";
 
   const title =
-    locale === "es"
-      ? spanishTitles[project.slug] ?? project.title
-      : project.title;
+    isMotion
+      ? t.motion
+      : project.slug === "digital-experiences"
+        ? t.experiences
+        : project.title;
 
   return (
-    <article
-      className={cn(
-        "group min-w-0",
-        featured
-          ? "col-span-full"
-          : "col-span-full md:col-span-1"
-      )}
-    >
-      {/* Project metadata */}
-      <div className="type-meta mb-4 flex items-center justify-between gap-4 text-neutral">
-        <span className="flex items-center gap-3">
-          <span className="text-acid">
-            {project.index}
-          </span>
+    <article className="group flex min-w-0 flex-col">
 
-          <span className="h-px w-5 bg-grid" />
-
-          {project.category[locale]}
-        </span>
-
-        <span>{project.year}</span>
-      </div>
-
-      {/* Project cover */}
       <div
         data-project-cover
-        className={cn(
-          "relative isolate overflow-hidden border border-grid bg-surface",
-          featured
-            ? "aspect-[16/10] md:aspect-[16/8]"
-            : "aspect-[4/3]"
-        )}
+        className="relative isolate aspect-video overflow-hidden border border-grid bg-carbon"
       >
         {isMotion ? (
-          <div className="absolute inset-0 grid grid-cols-2 overflow-hidden">
+          <div className="absolute inset-0 grid grid-cols-2">
+
             <div className="relative overflow-hidden">
               <Image
-                src="/images/projects/project-time.webp"
+                src={project.cover}
                 alt={project.coverAlt[locale]}
                 fill
-                sizes="(max-width: 767px) 45vw, 25vw"
-                className="object-cover object-center transition-transform duration-700 motion-safe:group-hover:scale-105"
+                sizes="(max-width: 767px) 45vw, 15vw"
+                className="object-cover transition-transform duration-700 ease-cinematic motion-safe:group-hover:scale-105"
               />
             </div>
 
             <div className="relative overflow-hidden border-l border-grid">
               <Image
-                src="/images/projects/vinyl-commercial.webp"
+                src="/images/projects/project-blah.webp"
                 alt={
                   locale === "es"
-                    ? "Fotograma de animación automotriz"
-                    : "Automotive motion design frame"
+                    ? "Fotograma de Project Blah"
+                    : "Frame from Project Blah"
                 }
                 fill
-                sizes="(max-width: 767px) 45vw, 25vw"
-                className="object-cover object-center transition-transform duration-700 motion-safe:group-hover:scale-105"
+                sizes="(max-width: 767px) 45vw, 15vw"
+                className="object-cover transition-transform duration-700 ease-cinematic motion-safe:group-hover:scale-105"
               />
             </div>
+
           </div>
         ) : (
           <Image
             src={project.cover}
             alt={project.coverAlt[locale]}
             fill
-            sizes={
-              featured
-                ? "(max-width: 1600px) 100vw, 1600px"
-                : "(max-width: 767px) 100vw, 55vw"
-            }
-            className="object-contain transition-transform duration-700 motion-safe:group-hover:scale-[1.025]"
+            sizes="(max-width: 767px) 90vw, 30vw"
+            className="object-contain transition-transform duration-700 ease-cinematic motion-safe:group-hover:scale-[1.035]"
           />
         )}
-
-        {/* Editorial corner */}
-        <div
-          aria-hidden="true"
-          className="absolute bottom-0 left-0 z-10 bg-carbon px-4 py-3 font-mono text-[10px] tracking-widest text-ivory"
-        >
-          FIG. {project.index}
-        </div>
 
         {project.href && (
           <a
             href={project.href}
             target="_blank"
             rel="noopener noreferrer"
-            aria-label={`${copy[locale].visit}: ${title}`}
-            className="absolute right-0 top-0 z-10 flex size-14 items-center justify-center bg-acid text-carbon transition-colors hover:bg-ivory md:size-16"
+            aria-label={`${t.visit}: ${title}`}
+            className="absolute right-0 top-0 flex size-11 items-center justify-center bg-acid text-carbon transition-colors hover:bg-ivory"
           >
             <ArrowUpRight
               aria-hidden="true"
+              className="size-5"
               strokeWidth={1.5}
-              className="size-7"
             />
           </a>
         )}
+
       </div>
 
-      {/* Project information */}
       <div
         data-project-detail
-        className={cn(
-          "border-b border-grid pb-8 pt-6",
-          featured &&
-            "md:grid md:grid-cols-[1fr_0.8fr] md:gap-12"
-        )}
+        className="flex flex-1 flex-col border-b border-grid pb-6 pt-4 md:pt-5"
       >
-        <div>
-          <h3
-            className={cn(
-              "font-display font-semibold leading-none tracking-[-0.055em]",
-              featured
-                ? "text-4xl md:text-6xl"
-                : "text-3xl lg:text-5xl"
-            )}
-          >
-            {title}
-            <span className="text-acid">.</span>
-          </h3>
 
-          <div className="mt-5 flex flex-wrap gap-2">
-            {project.technologies.map((technology) => (
-              <span
-                key={technology}
-                className="border border-grid px-3 py-1.5 font-mono text-[10px] uppercase tracking-wider text-neutral"
-              >
-                {technology}
-              </span>
-            ))}
-          </div>
-        </div>
-
-        <div className={cn("mt-5", featured && "md:mt-0")}>
-          <p className="max-w-xl text-sm leading-relaxed text-neutral md:text-base">
-            {project.description[locale]}
+        <div className="mb-3 flex items-start justify-between gap-3">
+          <p className="text-xs leading-relaxed text-acid">
+            {project.category[locale]}
           </p>
 
-          {project.href && (
-            <a
-              href={project.href}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="mt-5 inline-flex items-center gap-2 text-sm font-medium text-acid transition-colors hover:text-ivory"
-            >
-              {copy[locale].visit}
-
-              <ArrowUpRight
-                aria-hidden="true"
-                className="size-4"
-              />
-            </a>
-          )}
+          <span className="shrink-0 text-xs text-neutral">
+            {project.year}
+          </span>
         </div>
+
+        <h3 className="font-display text-2xl font-semibold leading-tight tracking-[-0.045em] lg:text-3xl">
+          {title}
+        </h3>
+
+        <p className="mt-3 text-sm leading-relaxed text-neutral">
+          {project.description[locale]}
+        </p>
+
+        <div className="mt-4 flex flex-wrap gap-x-3 gap-y-1">
+          {project.technologies.map((technology) => (
+            <span
+              key={technology}
+              className="font-mono text-[10px] text-neutral"
+            >
+              {technology}
+            </span>
+          ))}
+        </div>
+
+        {isMotion && (
+          <a
+            href="#creative-lab"
+            className="mt-auto inline-flex w-fit items-center gap-2 pt-5 text-sm font-medium text-acid transition-colors hover:text-ivory"
+          >
+            {t.lab}
+
+            <ArrowUpRight
+              aria-hidden="true"
+              className="size-4"
+            />
+          </a>
+        )}
+
+        {project.href && (
+          <a
+            href={project.href}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="mt-auto inline-flex w-fit items-center gap-2 pt-5 text-sm font-medium text-acid transition-colors hover:text-ivory"
+          >
+            {t.visit}
+
+            <ArrowUpRight
+              aria-hidden="true"
+              className="size-4"
+            />
+          </a>
+        )}
+
       </div>
     </article>
   );
@@ -230,24 +200,25 @@ export async function SelectedWork({
     <section
       id="selected-work"
       aria-labelledby="selected-work-title"
-      className="scroll-mt-8 border-t border-grid py-20 md:py-28 lg:py-32"
+      className="scroll-mt-8 border-t border-grid py-12 md:py-16 lg:py-20"
     >
       <Container>
-        <SectionLabel index="01" label={t.label} />
 
-        {/* Section heading */}
-        <div className="mb-12 mt-10 flex flex-col justify-between gap-6 md:mb-16 md:flex-row md:items-end">
+        <header className="mb-7 flex flex-col gap-4 md:mb-10 md:flex-row md:items-end md:justify-between">
+
           <h2
             id="selected-work-title"
-            className="type-section"
+            className="font-display text-[clamp(2.1rem,4.6vw,4.25rem)] font-semibold leading-[1.05] tracking-[-0.055em]"
           >
-            <span className="block overflow-hidden pb-[0.1em]">
+            <span className="inline-block overflow-hidden pb-[0.07em]">
               <span data-reveal-line className="block">
                 {labels("headlineFirst")}
               </span>
             </span>
 
-            <span className="block overflow-hidden pb-[0.1em]">
+            {" "}
+
+            <span className="inline-block overflow-hidden pb-[0.07em]">
               <span
                 data-reveal-line
                 className="block text-acid"
@@ -259,14 +230,14 @@ export async function SelectedWork({
 
           <p
             data-reveal
-            className="max-w-sm text-base leading-relaxed text-neutral md:pb-2"
+            className="max-w-xs text-sm leading-relaxed text-neutral"
           >
             {t.introduction}
           </p>
-        </div>
 
-        {/* Project composition */}
-        <div className="grid grid-cols-1 gap-x-6 gap-y-12 md:grid-cols-[1.1fr_0.9fr] lg:gap-x-8 lg:gap-y-16">
+        </header>
+
+        <div className="grid grid-cols-1 gap-7 md:grid-cols-3 md:gap-5 lg:gap-7">
           {projects.map((project) => (
             <ProjectCard
               key={project.slug}
@@ -276,19 +247,6 @@ export async function SelectedWork({
           ))}
         </div>
 
-        {/* Editorial closing */}
-        <div className="type-meta mt-10 flex flex-wrap items-center justify-between gap-4 text-neutral">
-          <span>{t.closing}</span>
-
-          <span className="flex items-center gap-3">
-            <span
-              aria-hidden="true"
-              className="size-1.5 bg-acid"
-            />
-
-            {t.selection}
-          </span>
-        </div>
       </Container>
     </section>
   );
