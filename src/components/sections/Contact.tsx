@@ -3,6 +3,8 @@ import {
   ArrowDownToLine,
 } from "lucide-react";
 
+import { getTranslations } from "next-intl/server";
+
 import { siteConfig } from "@/config/site";
 import type { Locale } from "@/content/projects";
 
@@ -60,8 +62,13 @@ type ContactProps = {
   locale: Locale;
 };
 
-export function Contact({ locale }: ContactProps) {
+export async function Contact({ locale }: ContactProps) {
   const t = copy[locale];
+
+  const labels = await getTranslations({
+    locale,
+    namespace: "Contact",
+  });
 
   const { email, whatsapp } = siteConfig.contact;
   const cv = siteConfig.documents.cv[locale];
@@ -112,33 +119,51 @@ export function Contact({ locale }: ContactProps) {
 
         {/* Final editorial statement */}
         <div className="relative mt-12 md:mt-16">
-
           <h2
             id="contact-title"
-            className="font-display text-[clamp(2.75rem,8.5vw,10rem)] font-bold leading-[0.88] tracking-[-0.075em]"
+            className="font-display text-[clamp(1.85rem,7.5vw,10rem)] font-bold leading-[0.95] tracking-[-0.075em] lg:pr-24"
           >
-            Let&apos;s build
-            <span className="block">something</span>
-            <span className="block">remarkable.</span>
+            <span className="block overflow-hidden pb-[0.08em] pt-[0.05em]">
+              <span data-reveal-line className="block">
+                {labels("headlineFirst")}
+              </span>
+            </span>
+
+            <span className="block overflow-hidden pb-[0.08em]">
+              <span data-reveal-line className="block">
+                {labels("headlineSecond")}
+              </span>
+            </span>
+
+            <span className="block overflow-hidden pb-[0.1em]">
+              <span data-reveal-line className="block">
+                {labels("headlineThird")}
+              </span>
+            </span>
           </h2>
 
           <ArrowUpRight
             aria-hidden="true"
+            data-reveal
             strokeWidth={0.7}
-            className="absolute right-0 top-0 hidden size-[clamp(6rem,13vw,12rem)] lg:block"
+            className="absolute right-0 top-0 hidden size-[clamp(5rem,10vw,10rem)] lg:block"
           />
         </div>
 
-        <p className="mt-8 max-w-xl text-lg font-medium leading-relaxed text-carbon/80 md:text-2xl">
+        <p
+          data-reveal
+          className="mt-8 max-w-xl text-lg font-medium leading-relaxed text-carbon/80 md:text-2xl"
+        >
           {t.description}
         </p>
 
         {/* Two conversion paths */}
         <div className="mt-12 grid grid-cols-1 border-y border-carbon/30 md:mt-16 md:grid-cols-2">
-
           {/* Projects */}
-          <article className="flex flex-col items-start border-b border-carbon/30 py-8 md:border-b-0 md:py-10 md:pr-12">
-
+          <article
+            data-reveal
+            className="flex flex-col items-start border-b border-carbon/30 py-8 md:border-b-0 md:py-10 md:pr-12"
+          >
             <span className="type-meta text-carbon/70">
               01 / {t.projectLabel}
             </span>
@@ -160,7 +185,7 @@ export function Contact({ locale }: ContactProps) {
                     ? "noopener noreferrer"
                     : undefined
                 }
-                className="group mt-auto inline-flex min-h-14 items-center justify-between gap-8 border border-carbon bg-carbon px-6 py-4 text-sm font-semibold text-acid transition-colors hover:bg-transparent hover:text-carbon"
+                className="group mt-auto inline-flex min-h-14 items-center justify-between gap-8 border border-carbon bg-carbon px-6 py-4 text-sm font-semibold text-acid transition-colors hover:bg-transparent hover:text-carbon focus-visible:outline-carbon"
               >
                 {t.projectAction}
 
@@ -170,12 +195,13 @@ export function Contact({ locale }: ContactProps) {
                 />
               </a>
             )}
-
           </article>
 
           {/* Career */}
-          <article className="flex flex-col items-start py-8 md:border-l md:border-carbon/30 md:py-10 md:pl-12">
-
+          <article
+            data-reveal
+            className="flex flex-col items-start py-8 md:border-l md:border-carbon/30 md:py-10 md:pl-12"
+          >
             <span className="type-meta text-carbon/70">
               02 / {t.careerLabel}
             </span>
@@ -189,7 +215,6 @@ export function Contact({ locale }: ContactProps) {
             </p>
 
             <div className="mt-auto flex flex-wrap items-center gap-5">
-
               {careerHref && (
                 <a
                   href={careerHref}
@@ -203,7 +228,7 @@ export function Contact({ locale }: ContactProps) {
                       ? "noopener noreferrer"
                       : undefined
                   }
-                  className="group inline-flex min-h-14 items-center justify-between gap-8 border border-carbon px-6 py-4 text-sm font-semibold transition-colors hover:bg-carbon hover:text-acid"
+                  className="group inline-flex min-h-14 items-center justify-between gap-8 border border-carbon px-6 py-4 text-sm font-semibold transition-colors hover:bg-carbon hover:text-acid focus-visible:outline-carbon"
                 >
                   {t.careerAction}
 
@@ -218,7 +243,7 @@ export function Contact({ locale }: ContactProps) {
                 <a
                   href={cv}
                   download
-                  className="inline-flex items-center gap-2 text-sm font-semibold underline-offset-4 hover:underline"
+                  className="inline-flex items-center gap-2 text-sm font-semibold underline-offset-4 hover:underline focus-visible:outline-carbon"
                 >
                   <ArrowDownToLine
                     aria-hidden="true"
@@ -228,17 +253,16 @@ export function Contact({ locale }: ContactProps) {
                   {t.download}
                 </a>
               )}
-
             </div>
           </article>
         </div>
 
         {/* Direct contact */}
         {email && (
-          <div className="mt-10">
+          <div data-reveal className="mt-10">
             <a
               href={`mailto:${email}`}
-              className="break-all font-display text-[clamp(1.25rem,3vw,3rem)] font-semibold tracking-[-0.04em] underline-offset-8 hover:underline"
+              className="break-all font-display text-[clamp(1.25rem,3vw,3rem)] font-semibold tracking-[-0.04em] underline-offset-8 hover:underline focus-visible:outline-carbon"
             >
               {email}
             </a>
@@ -247,14 +271,17 @@ export function Contact({ locale }: ContactProps) {
 
         {/* Social links */}
         {socialLinks.length > 0 && (
-          <div className="mt-8 flex flex-wrap gap-x-8 gap-y-4">
+          <div
+            data-reveal
+            className="mt-8 flex flex-wrap gap-x-8 gap-y-4"
+          >
             {socialLinks.map((social) => (
               <a
                 key={social.label}
                 href={social.href}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 text-sm font-semibold underline-offset-4 hover:underline"
+                className="inline-flex items-center gap-2 text-sm font-semibold underline-offset-4 hover:underline focus-visible:outline-carbon"
               >
                 {social.label}
 
@@ -268,8 +295,10 @@ export function Contact({ locale }: ContactProps) {
         )}
 
         {/* Closing metadata */}
-        <div className="mt-12 flex flex-wrap items-end justify-between gap-6 border-t border-carbon/30 pt-6 md:mt-16">
-
+        <div
+          data-reveal
+          className="mt-12 flex flex-wrap items-end justify-between gap-6 border-t border-carbon/30 pt-6 md:mt-16"
+        >
           <div className="space-y-2">
             <p className="type-meta flex items-center gap-3">
               <span
@@ -291,7 +320,6 @@ export function Contact({ locale }: ContactProps) {
           >
             em.
           </span>
-
         </div>
       </Container>
     </section>

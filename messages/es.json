@@ -1,21 +1,68 @@
 {
   "Metadata": {
-    "title": "Edgar Martínez — Full-Stack Developer & Creative Technologist",
+    "title": "Edgar Martínez — Desarrollador Full-Stack y Tecnólogo Creativo",
     "description": "Desarrollo productos digitales en la intersección de la ingeniería, el diseño y los negocios."
   },
   "Navigation": {
     "work": "Proyectos",
     "about": "Sobre mí",
     "lab": "Laboratorio",
-    "contact": "Contacto"
+    "contact": "Contacto",
+    "home": "Inicio",
+    "main": "Navegación principal",
+    "mobile": "Navegación móvil",
+    "openMenu": "Abrir menú",
+    "closeMenu": "Cerrar menú",
+    "language": "Idioma"
   },
   "Home": {
     "eyebrow": "Desarrollo digital independiente",
-    "headlineFirst": "ENGINEERED",
-    "headlineSecond": "TO CREATE.",
+    "headlineFirst": "INGENIERÍA",
+    "headlineSecond": "PARA CREAR.",
     "description": "Ingeniería, creatividad y tecnología para construir experiencias digitales con propósito.",
     "cta": "Explorar proyectos",
     "location": "León, México",
-    "status": "Construyendo la próxima experiencia"
+    "status": "Construyendo la próxima experiencia",
+    "role": "Desarrollador Full-Stack y Tecnólogo Creativo.",
+    "disciplines": "Ingeniería × Diseño × Negocios"
+  },
+  "Work": {
+    "headlineFirst": "Proyectos que",
+    "headlineSecond": "importan.",
+    "figure": "FIG."
+  },
+  "Capabilities": {
+    "headlineFirst": "Más que",
+    "headlineSecond": "código.",
+    "signature": "Ingeniería × Creatividad",
+    "fullstack": "Ingeniería full-stack",
+    "business": "Digitalización empresarial",
+    "interactive": "Experiencias interactivas",
+    "creative": "Desarrollo creativo",
+    "automation": "Automatización",
+    "workflows": "Procesos empresariales",
+    "responsive": "Diseño adaptable",
+    "interaction": "Interacción"
+  },
+  "About": {
+    "headlineFirst": "La curiosidad",
+    "headlineSecond": "me mueve.",
+    "perspective": "Perspectiva personal / 001",
+    "business": "Negocios",
+    "engineering": "Ingeniería",
+    "creativity": "Creatividad"
+  },
+  "Lab": {
+    "preview": "Vista previa",
+    "motion": "Animación",
+    "archive": "Archivo audiovisual"
+  },
+  "Contact": {
+    "headlineFirst": "Construyamos",
+    "headlineSecond": "algo",
+    "headlineThird": "extraordinario."
+  },
+  "Footer": {
+    "status": "Sistema / En línea"
   }
 }

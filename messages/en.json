@@ -7,7 +7,13 @@
     "work": "Work",
     "about": "About",
     "lab": "Lab",
-    "contact": "Contact"
+    "contact": "Contact",
+    "home": "Home",
+    "main": "Main navigation",
+    "mobile": "Mobile navigation",
+    "openMenu": "Open menu",
+    "closeMenu": "Close menu",
+    "language": "Language"
   },
   "Home": {
     "eyebrow": "Independent digital development",
@@ -16,6 +22,47 @@
     "description": "Engineering, creativity and technology to build purposeful digital experiences.",
     "cta": "Explore work",
     "location": "León, Mexico",
-    "status": "Building the next experience"
+    "status": "Building the next experience",
+    "role": "Full-Stack Developer & Creative Technologist.",
+    "disciplines": "Engineering × Design × Business"
+  },
+  "Work": {
+    "headlineFirst": "Work that",
+    "headlineSecond": "matters.",
+    "figure": "FIG."
+  },
+  "Capabilities": {
+    "headlineFirst": "More than",
+    "headlineSecond": "code.",
+    "signature": "Engineering × Creativity",
+    "fullstack": "Full-stack engineering",
+    "business": "Business digitalization",
+    "interactive": "Interactive experiences",
+    "creative": "Creative development",
+    "automation": "Automation",
+    "workflows": "Business workflows",
+    "responsive": "Responsive design",
+    "interaction": "Interaction"
+  },
+  "About": {
+    "headlineFirst": "Curiosity is",
+    "headlineSecond": "my engine.",
+    "perspective": "Personal perspective / 001",
+    "business": "Business",
+    "engineering": "Engineering",
+    "creativity": "Creativity"
+  },
+  "Lab": {
+    "preview": "Preview",
+    "motion": "Motion",
+    "archive": "Motion archive"
+  },
+  "Contact": {
+    "headlineFirst": "Let's build",
+    "headlineSecond": "something",
+    "headlineThird": "remarkable."
+  },
+  "Footer": {
+    "status": "System / Online"
   }
 }

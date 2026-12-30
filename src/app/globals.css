@@ -2,7 +2,7 @@
 
 /* =========================================
    ACID SYSTEM — DESIGN TOKENS
-   Version 1.0
+   Version 1.1
    ========================================= */
 
 @theme {
@@ -15,7 +15,12 @@
 
   --radius-acid: 2px;
 
-  --ease-cinematic: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-cinematic: cubic-bezier(
+    0.22,
+    1,
+    0.36,
+    1
+  );
 }
 
 @theme inline {
@@ -50,6 +55,8 @@ html {
   min-width: 320px;
   background: var(--color-carbon);
   scroll-behavior: smooth;
+  scrollbar-color: #454545 var(--color-carbon);
+  scrollbar-width: thin;
 }
 
 body {
@@ -83,9 +90,19 @@ button:not(:disabled) {
   color: var(--color-carbon);
 }
 
+#contact ::selection {
+  background: var(--color-carbon);
+  color: var(--color-acid);
+}
+
 :focus-visible {
   outline: 2px solid var(--color-acid);
   outline-offset: 5px;
+}
+
+#contact :focus-visible,
+#capabilities :focus-visible {
+  outline-color: var(--color-carbon);
 }
 
 /* =========================================
@@ -101,15 +118,26 @@ button:not(:disabled) {
 
 @utility acid-grid {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(
+    4,
+    minmax(0, 1fr)
+  );
+
   gap: 1rem;
 
   @media (min-width: 768px) {
-    grid-template-columns: repeat(8, minmax(0, 1fr));
+    grid-template-columns: repeat(
+      8,
+      minmax(0, 1fr)
+    );
   }
 
   @media (min-width: 1024px) {
-    grid-template-columns: repeat(12, minmax(0, 1fr));
+    grid-template-columns: repeat(
+      12,
+      minmax(0, 1fr)
+    );
+
     gap: 1.5rem;
   }
 }
@@ -154,5 +182,42 @@ button:not(:disabled) {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
+  }
+}
+
+/* =========================================
+   ACID MOTION — CINEMATIC PLAYER
+   ========================================= */
+
+@keyframes acid-player-enter {
+  from {
+    opacity: 0;
+    transform: translateY(24px) scale(0.94);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes acid-backdrop-enter {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .acid-player[open] .acid-player-content {
+    animation: acid-player-enter 450ms
+      cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  .acid-player[open]::backdrop {
+    animation: acid-backdrop-enter 350ms ease-out both;
   }
 }

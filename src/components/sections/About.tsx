@@ -1,4 +1,5 @@
 import { ArrowDownRight } from "lucide-react";
+import { getTranslations } from "next-intl/server";
 
 import type { Locale } from "@/content/projects";
 import { Container } from "@/components/ui/Container";
@@ -34,7 +35,7 @@ const copy = {
 const perspectives = [
   {
     index: "01",
-    title: "Business",
+    title: "business",
     description: {
       es: "Entender antes de construir.",
       en: "Understand before building.",
@@ -42,7 +43,7 @@ const perspectives = [
   },
   {
     index: "02",
-    title: "Engineering",
+    title: "engineering",
     description: {
       es: "Construir con criterio.",
       en: "Build with purpose.",
@@ -50,7 +51,7 @@ const perspectives = [
   },
   {
     index: "03",
-    title: "Creativity",
+    title: "creativity",
     description: {
       es: "Explorar más allá de lo evidente.",
       en: "Explore beyond the obvious.",
@@ -62,8 +63,13 @@ type AboutProps = {
   locale: Locale;
 };
 
-export function About({ locale }: AboutProps) {
+export async function About({ locale }: AboutProps) {
   const t = copy[locale];
+
+  const labels = await getTranslations({
+    locale,
+    namespace: "About",
+  });
 
   return (
     <section
@@ -78,16 +84,27 @@ export function About({ locale }: AboutProps) {
         <div className="relative mt-12 md:mt-16">
           <h2
             id="about-title"
-            className="font-display text-[clamp(3rem,8vw,9rem)] font-bold leading-[0.9] tracking-[-0.075em]"
+            className="font-display text-[clamp(2.5rem,8vw,9rem)] font-bold leading-[0.95] tracking-[-0.075em] lg:pr-24"
           >
-            Curiosity is
-            <span className="block text-acid">
-              my engine.
+            <span className="block overflow-hidden pb-[0.1em] pt-[0.05em]">
+              <span data-reveal-line className="block">
+                {labels("headlineFirst")}
+              </span>
+            </span>
+
+            <span className="block overflow-hidden pb-[0.1em]">
+              <span
+                data-reveal-line
+                className="block text-acid"
+              >
+                {labels("headlineSecond")}
+              </span>
             </span>
           </h2>
 
           <ArrowDownRight
             aria-hidden="true"
+            data-reveal
             strokeWidth={0.8}
             className="absolute bottom-0 right-0 hidden size-24 text-acid lg:block"
           />
@@ -95,10 +112,12 @@ export function About({ locale }: AboutProps) {
 
         {/* Personal narrative */}
         <div className="acid-grid mt-12 gap-y-10 border-t border-grid pt-10 md:mt-16">
-
-          <div className="col-span-full lg:col-span-5">
+          <div
+            data-reveal
+            className="col-span-full lg:col-span-5"
+          >
             <span className="type-meta text-neutral">
-              Personal perspective / 001
+              {labels("perspective")}
             </span>
 
             <h3 className="mt-5 max-w-md font-display text-3xl font-semibold leading-tight tracking-[-0.045em] md:text-4xl lg:text-5xl">
@@ -111,6 +130,7 @@ export function About({ locale }: AboutProps) {
                   aria-hidden="true"
                   className="size-1.5 bg-acid"
                 />
+
                 {t.location}
               </div>
 
@@ -119,6 +139,7 @@ export function About({ locale }: AboutProps) {
                   aria-hidden="true"
                   className="size-1.5 bg-acid"
                 />
+
                 {t.education}
               </div>
             </div>
@@ -129,6 +150,7 @@ export function About({ locale }: AboutProps) {
               {t.paragraphs.map((paragraph, index) => (
                 <p
                   key={index}
+                  data-reveal
                   className={
                     index === 0
                       ? "text-lg leading-relaxed text-ivory md:text-xl"
@@ -147,6 +169,7 @@ export function About({ locale }: AboutProps) {
           {perspectives.map((perspective, index) => (
             <article
               key={perspective.index}
+              data-reveal
               className={[
                 "group border-b border-grid py-7",
                 "transition-colors duration-200",
@@ -163,7 +186,7 @@ export function About({ locale }: AboutProps) {
               </span>
 
               <h3 className="mt-5 font-display text-3xl font-semibold tracking-[-0.05em] transition-colors group-hover:text-acid lg:text-4xl">
-                {perspective.title}
+                {labels(perspective.title)}
               </h3>
 
               <p className="mt-3 text-sm leading-relaxed text-neutral">
@@ -174,7 +197,10 @@ export function About({ locale }: AboutProps) {
         </div>
 
         {/* Personal signature */}
-        <div className="mt-8 flex flex-wrap items-center justify-between gap-4">
+        <div
+          data-reveal
+          className="mt-8 flex flex-wrap items-center justify-between gap-4"
+        >
           <span className="font-display text-2xl font-bold tracking-[-0.09em]">
             em<span className="text-acid">.</span>
           </span>

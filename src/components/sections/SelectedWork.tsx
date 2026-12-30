@@ -1,5 +1,6 @@
 import Image from "next/image";
 import { ArrowUpRight } from "lucide-react";
+import { getTranslations } from "next-intl/server";
 
 import {
   projects,
@@ -30,6 +31,11 @@ const copy = {
   },
 } as const;
 
+const spanishTitles: Record<string, string> = {
+  "digital-experiences": "Experiencias digitales",
+  "motion-engineered": "Animación mediante código",
+};
+
 type ProjectCardProps = {
   project: Project;
   locale: Locale;
@@ -41,6 +47,11 @@ function ProjectCard({
 }: ProjectCardProps) {
   const featured = project.featured;
   const isMotion = project.slug === "motion-engineered";
+
+  const title =
+    locale === "es"
+      ? spanishTitles[project.slug] ?? project.title
+      : project.title;
 
   return (
     <article
@@ -68,6 +79,7 @@ function ProjectCard({
 
       {/* Project cover */}
       <div
+        data-project-cover
         className={cn(
           "relative isolate overflow-hidden border border-grid bg-surface",
           featured
@@ -115,7 +127,7 @@ function ProjectCard({
           />
         )}
 
-        {/* Editorial corner detail */}
+        {/* Editorial corner */}
         <div
           aria-hidden="true"
           className="absolute bottom-0 left-0 z-10 bg-carbon px-4 py-3 font-mono text-[10px] tracking-widest text-ivory"
@@ -128,7 +140,7 @@ function ProjectCard({
             href={project.href}
             target="_blank"
             rel="noopener noreferrer"
-            aria-label={`${copy[locale].visit}: ${project.title}`}
+            aria-label={`${copy[locale].visit}: ${title}`}
             className="absolute right-0 top-0 z-10 flex size-14 items-center justify-center bg-acid text-carbon transition-colors hover:bg-ivory md:size-16"
           >
             <ArrowUpRight
@@ -142,6 +154,7 @@ function ProjectCard({
 
       {/* Project information */}
       <div
+        data-project-detail
         className={cn(
           "border-b border-grid pb-8 pt-6",
           featured &&
@@ -157,7 +170,7 @@ function ProjectCard({
                 : "text-3xl lg:text-5xl"
             )}
           >
-            {project.title}
+            {title}
             <span className="text-acid">.</span>
           </h3>
 
@@ -203,10 +216,15 @@ type SelectedWorkProps = {
   locale: Locale;
 };
 
-export function SelectedWork({
+export async function SelectedWork({
   locale,
 }: SelectedWorkProps) {
   const t = copy[locale];
+
+  const labels = await getTranslations({
+    locale,
+    namespace: "Work",
+  });
 
   return (
     <section
@@ -223,14 +241,26 @@ export function SelectedWork({
             id="selected-work-title"
             className="type-section"
           >
-            Work that
-            <br />
-            <span className="text-acid">
-              matters.
+            <span className="block overflow-hidden pb-[0.1em]">
+              <span data-reveal-line className="block">
+                {labels("headlineFirst")}
+              </span>
+            </span>
+
+            <span className="block overflow-hidden pb-[0.1em]">
+              <span
+                data-reveal-line
+                className="block text-acid"
+              >
+                {labels("headlineSecond")}
+              </span>
             </span>
           </h2>
 
-          <p className="max-w-sm text-base leading-relaxed text-neutral md:pb-2">
+          <p
+            data-reveal
+            className="max-w-sm text-base leading-relaxed text-neutral md:pb-2"
+          >
             {t.introduction}
           </p>
         </div>
@@ -255,6 +285,7 @@ export function SelectedWork({
               aria-hidden="true"
               className="size-1.5 bg-acid"
             />
+
             {t.selection}
           </span>
         </div>
